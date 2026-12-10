@@ -7,6 +7,30 @@ CMakeFiles/kernel.elf.dir/arch/arm/cortex_m33/svc.c.obj: /home/marlo3110/coding/
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
 
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.h \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.h \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.h \
+  /usr/arm-none-eabi/include/_ansi.h \
+  /usr/arm-none-eabi/include/_newlib_version.h \
+  /usr/arm-none-eabi/include/machine/_default_types.h \
+  /usr/arm-none-eabi/include/machine/_types.h \
+  /usr/arm-none-eabi/include/machine/ieeefp.h \
+  /usr/arm-none-eabi/include/newlib.h \
+  /usr/arm-none-eabi/include/string.h \
+  /usr/arm-none-eabi/include/strings.h \
+  /usr/arm-none-eabi/include/sys/_locale.h \
+  /usr/arm-none-eabi/include/sys/_types.h \
+  /usr/arm-none-eabi/include/sys/cdefs.h \
+  /usr/arm-none-eabi/include/sys/config.h \
+  /usr/arm-none-eabi/include/sys/features.h \
+  /usr/arm-none-eabi/include/sys/lock.h \
+  /usr/arm-none-eabi/include/sys/reent.h \
+  /usr/arm-none-eabi/include/sys/string.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
+
 CMakeFiles/kernel.elf.dir/hal/io.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.c \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers/uart/uart.h \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.h \
@@ -22,6 +46,14 @@ CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj: /home/marlo3110/coding/mfep_
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
 
+CMakeFiles/kernel.elf.dir/lib/vector.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.h \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/memcpy.h \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stddef.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
+
 CMakeFiles/kernel.elf.dir/platforms/rp2350/ram.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/ram.c \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
@@ -33,9 +65,27 @@ CMakeFiles/kernel.elf.dir/platforms/rp2350/uart.c.obj: /home/marlo3110/coding/mf
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
 
 CMakeFiles/kernel.elf.dir/src/kernel.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/kernel.c \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.h \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.h \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.h \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.h \
   /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/kernel.h \
+  /usr/arm-none-eabi/include/_ansi.h \
+  /usr/arm-none-eabi/include/_newlib_version.h \
+  /usr/arm-none-eabi/include/machine/_default_types.h \
+  /usr/arm-none-eabi/include/machine/_types.h \
+  /usr/arm-none-eabi/include/machine/ieeefp.h \
+  /usr/arm-none-eabi/include/newlib.h \
+  /usr/arm-none-eabi/include/string.h \
+  /usr/arm-none-eabi/include/strings.h \
+  /usr/arm-none-eabi/include/sys/_locale.h \
+  /usr/arm-none-eabi/include/sys/_types.h \
+  /usr/arm-none-eabi/include/sys/cdefs.h \
+  /usr/arm-none-eabi/include/sys/config.h \
+  /usr/arm-none-eabi/include/sys/features.h \
+  /usr/arm-none-eabi/include/sys/lock.h \
+  /usr/arm-none-eabi/include/sys/reent.h \
+  /usr/arm-none-eabi/include/sys/string.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdbool.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stddef.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
@@ -48,37 +98,90 @@ CMakeFiles/kernel.elf.dir/src/main.c.obj: /home/marlo3110/coding/mfep_software_s
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
   /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
 
+CMakeFiles/kernel.elf.dir/src/process_manager.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/process_manager.c
 
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/kernel.c:
+CMakeFiles/kernel.elf.dir/src/syscall.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/syscall.c \
+  /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/syscall.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h \
+  /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h
+
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/syscall.c:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/process_manager.c:
 
 /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/kernel.h:
 
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/kernel.c:
+
 /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/uart.c:
 
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/memcpy.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c:
+
 /usr/lib/gcc/arm-none-eabi/16.2.0/include/stdbool.h:
-
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/syscall.h:
-
-/usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h:
-
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.c:
-
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/ram.c:
-
-/usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h:
-
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers/uart/uart.h:
-
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.h:
 
 /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers/memory/ram.h:
 
 /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.h:
 
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/main.c:
+/usr/arm-none-eabi/include/_newlib_version.h:
+
+/usr/arm-none-eabi/include/machine/_types.h:
+
+/usr/arm-none-eabi/include/machine/_default_types.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c:
+
+/usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint-gcc.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/syscall.h:
+
+/usr/arm-none-eabi/include/_ansi.h:
+
+/usr/arm-none-eabi/include/sys/_locale.h:
 
 /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/arch/arm/cortex_m33/svc.c:
 
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.c:
+/usr/arm-none-eabi/include/sys/reent.h:
 
 /usr/lib/gcc/arm-none-eabi/16.2.0/include/stddef.h:
+
+/usr/arm-none-eabi/include/sys/lock.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.c:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.h:
+
+/usr/arm-none-eabi/include/machine/ieeefp.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src/main.c:
+
+/usr/arm-none-eabi/include/newlib.h:
+
+/usr/arm-none-eabi/include/string.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/ram.c:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers/uart/uart.h:
+
+/usr/arm-none-eabi/include/sys/config.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.h:
+
+/usr/arm-none-eabi/include/strings.h:
+
+/usr/arm-none-eabi/include/sys/cdefs.h:
+
+/usr/arm-none-eabi/include/sys/_types.h:
+
+/usr/arm-none-eabi/include/sys/features.h:
+
+/usr/lib/gcc/arm-none-eabi/16.2.0/include/stdint.h:
+
+/usr/arm-none-eabi/include/sys/string.h:
+
+/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.c:

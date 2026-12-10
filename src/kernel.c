@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include "memory_manager.h"
 #include "io.h"
+#include "vfs.h"
 
 #pragma once
 
@@ -26,6 +27,7 @@ int32_t kernel_init() {
     );
 
     puts("Syscall executed.\n");
+    vfs_init();
 
     return kernel_loop();
 }

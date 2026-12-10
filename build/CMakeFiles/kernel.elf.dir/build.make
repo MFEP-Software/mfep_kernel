@@ -211,6 +211,34 @@ CMakeFiles/kernel.elf.dir/hal/io.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/kernel.elf.dir/hal/io.c.s"
 	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.c -o CMakeFiles/kernel.elf.dir/hal/io.c.s
 
+CMakeFiles/kernel.elf.dir/lib/vector.c.obj: CMakeFiles/kernel.elf.dir/flags.make
+CMakeFiles/kernel.elf.dir/lib/vector.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c
+CMakeFiles/kernel.elf.dir/lib/vector.c.obj: CMakeFiles/kernel.elf.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/kernel.elf.dir/lib/vector.c.obj"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/kernel.elf.dir/lib/vector.c.obj -MF CMakeFiles/kernel.elf.dir/lib/vector.c.obj.d -o CMakeFiles/kernel.elf.dir/lib/vector.c.obj -c /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c
+
+CMakeFiles/kernel.elf.dir/lib/vector.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/kernel.elf.dir/lib/vector.c.i"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c > CMakeFiles/kernel.elf.dir/lib/vector.c.i
+
+CMakeFiles/kernel.elf.dir/lib/vector.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/kernel.elf.dir/lib/vector.c.s"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c -o CMakeFiles/kernel.elf.dir/lib/vector.c.s
+
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj: CMakeFiles/kernel.elf.dir/flags.make
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj: /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj: CMakeFiles/kernel.elf.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj -MF CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj.d -o CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj -c /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c
+
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/kernel.elf.dir/filesystem/vfs.c.i"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c > CMakeFiles/kernel.elf.dir/filesystem/vfs.c.i
+
+CMakeFiles/kernel.elf.dir/filesystem/vfs.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/kernel.elf.dir/filesystem/vfs.c.s"
+	/usr/bin/arm-none-eabi-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c -o CMakeFiles/kernel.elf.dir/filesystem/vfs.c.s
+
 # Object files for target kernel.elf
 kernel_elf_OBJECTS = \
 "CMakeFiles/kernel.elf.dir/src/main.c.obj" \
@@ -222,7 +250,9 @@ kernel_elf_OBJECTS = \
 "CMakeFiles/kernel.elf.dir/platforms/rp2350/uart.c.obj" \
 "CMakeFiles/kernel.elf.dir/platforms/rp2350/ram.c.obj" \
 "CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj" \
-"CMakeFiles/kernel.elf.dir/hal/io.c.obj"
+"CMakeFiles/kernel.elf.dir/hal/io.c.obj" \
+"CMakeFiles/kernel.elf.dir/lib/vector.c.obj" \
+"CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj"
 
 # External object files for target kernel.elf
 kernel_elf_EXTERNAL_OBJECTS =
@@ -237,9 +267,11 @@ kernel.elf: CMakeFiles/kernel.elf.dir/platforms/rp2350/uart.c.obj
 kernel.elf: CMakeFiles/kernel.elf.dir/platforms/rp2350/ram.c.obj
 kernel.elf: CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj
 kernel.elf: CMakeFiles/kernel.elf.dir/hal/io.c.obj
+kernel.elf: CMakeFiles/kernel.elf.dir/lib/vector.c.obj
+kernel.elf: CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj
 kernel.elf: CMakeFiles/kernel.elf.dir/build.make
 kernel.elf: CMakeFiles/kernel.elf.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking C executable kernel.elf"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking C executable kernel.elf"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/kernel.elf.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

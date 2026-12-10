@@ -17,6 +17,8 @@ add_executable(kernel.elf
     platforms/rp2350/ram.c
     hal/memory_manager.c
     hal/io.c
+    lib/vector.c
+    filesystem/vfs.c
 )
 
 target_compile_options(kernel.elf PRIVATE
@@ -45,6 +47,8 @@ target_include_directories(kernel.elf PRIVATE
     ${CMAKE_SOURCE_DIR}/drivers
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/hal
+    ${CMAKE_SOURCE_DIR}/lib
+    ${CMAKE_SOURCE_DIR}/filesystem
 )
 
 target_link_libraries(kernel.elf PRIVATE gcc)

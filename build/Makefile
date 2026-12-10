@@ -169,6 +169,30 @@ arch/arm/cortex_m33/svc.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/arch/arm/cortex_m33/svc.c.s
 .PHONY : arch/arm/cortex_m33/svc.c.s
 
+filesystem/vfs.obj: filesystem/vfs.c.obj
+.PHONY : filesystem/vfs.obj
+
+# target to build an object file
+filesystem/vfs.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj
+.PHONY : filesystem/vfs.c.obj
+
+filesystem/vfs.i: filesystem/vfs.c.i
+.PHONY : filesystem/vfs.i
+
+# target to preprocess a source file
+filesystem/vfs.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/filesystem/vfs.c.i
+.PHONY : filesystem/vfs.c.i
+
+filesystem/vfs.s: filesystem/vfs.c.s
+.PHONY : filesystem/vfs.s
+
+# target to generate assembly for a file
+filesystem/vfs.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/filesystem/vfs.c.s
+.PHONY : filesystem/vfs.c.s
+
 hal/io.obj: hal/io.c.obj
 .PHONY : hal/io.obj
 
@@ -216,6 +240,30 @@ hal/memory_manager.s: hal/memory_manager.c.s
 hal/memory_manager.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/hal/memory_manager.c.s
 .PHONY : hal/memory_manager.c.s
+
+lib/vector.obj: lib/vector.c.obj
+.PHONY : lib/vector.obj
+
+# target to build an object file
+lib/vector.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/vector.c.obj
+.PHONY : lib/vector.c.obj
+
+lib/vector.i: lib/vector.c.i
+.PHONY : lib/vector.i
+
+# target to preprocess a source file
+lib/vector.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/vector.c.i
+.PHONY : lib/vector.c.i
+
+lib/vector.s: lib/vector.c.s
+.PHONY : lib/vector.s
+
+# target to generate assembly for a file
+lib/vector.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/vector.c.s
+.PHONY : lib/vector.c.s
 
 platforms/rp2350/ram.obj: platforms/rp2350/ram.c.obj
 .PHONY : platforms/rp2350/ram.obj
@@ -374,12 +422,18 @@ help:
 	@echo "... arch/arm/cortex_m33/svc.obj"
 	@echo "... arch/arm/cortex_m33/svc.i"
 	@echo "... arch/arm/cortex_m33/svc.s"
+	@echo "... filesystem/vfs.obj"
+	@echo "... filesystem/vfs.i"
+	@echo "... filesystem/vfs.s"
 	@echo "... hal/io.obj"
 	@echo "... hal/io.i"
 	@echo "... hal/io.s"
 	@echo "... hal/memory_manager.obj"
 	@echo "... hal/memory_manager.i"
 	@echo "... hal/memory_manager.s"
+	@echo "... lib/vector.obj"
+	@echo "... lib/vector.i"
+	@echo "... lib/vector.s"
 	@echo "... platforms/rp2350/ram.obj"
 	@echo "... platforms/rp2350/ram.i"
 	@echo "... platforms/rp2350/ram.s"

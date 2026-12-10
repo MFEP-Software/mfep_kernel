@@ -5,13 +5,13 @@
 # compile C with /usr/bin/arm-none-eabi-gcc
 ASM_DEFINES = 
 
-ASM_INCLUDES = -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal
+ASM_INCLUDES = -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem
 
 ASM_FLAGS = -g -mcpu=cortex-m33 -mthumb -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -Wall -Wextra -O0 -g3
 
 C_DEFINES = 
 
-C_INCLUDES = -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal
+C_INCLUDES = -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/drivers -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/src -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib -I/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem
 
 C_FLAGS = -g -std=gnu11 -mcpu=cortex-m33 -mthumb -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -Wall -Wextra -O0 -g3
 
