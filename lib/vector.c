@@ -1,6 +1,5 @@
 #include "vector.h"
-#include "memory_manager.h"
-#include "memcpy.h"
+#include "io.h"
 
 vector vector_create_with_element_size(size_t size) {
     vector vec = {0};
@@ -10,7 +9,7 @@ vector vector_create_with_element_size(size_t size) {
     return vec;
 }
 void vector_grow(vector *vec, int32_t growth) {
-    if (growth == 0) {
+    if (growth == 0 || vec->elements+growth < 0) {
         return;
     }
     void *new_data = kmalloc(vec->elements*vec->element_size);
@@ -29,6 +28,7 @@ void vector_set(vector *vec, int32_t index, void *element) {
 }
 
 void vector_push(vector *vec, void *element) {
+    puts("Growing vector!\n");
     vector_grow(vec, 1);
     vector_set(vec, vec->elements-1, element);
 }
@@ -43,5 +43,9 @@ void vector_insert(vector *vec, int32_t index, void *element) { // inserts it "b
 }
 
 int32_t vector_size(vector *vec) {
-    return vec->elements-1;
+    return vec->elements;
+}
+
+int32_t vector_indecies(vector *vec) {
+    return vector_size(vec)-1;
 }

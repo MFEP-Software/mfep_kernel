@@ -29,6 +29,17 @@ int32_t kernel_init() {
     puts("Syscall executed.\n");
     vfs_init();
 
+    // file system test
+    vector name = vector_create(char);
+    char *t = "t";
+    vector_push(&name, t);
+    vector_push(&name, &"a");
+    int32_t *data = (int32_t*)kmalloc(sizeof(int32_t)*8);
+    vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8);
+    puts("\n");
+    putvec(vfs_get_root_directory()->names);
+    puts("\n");
+    putint32(vfs_get_root_directory()->names.elements);
     return kernel_loop();
 }
 

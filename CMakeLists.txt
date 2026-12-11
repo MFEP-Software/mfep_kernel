@@ -18,6 +18,7 @@ add_executable(kernel.elf
     hal/memory_manager.c
     hal/io.c
     lib/vector.c
+    lib/memcpy.c
     filesystem/vfs.c
 )
 

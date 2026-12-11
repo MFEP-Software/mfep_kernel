@@ -27,6 +27,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/filesystem/vfs.c" "CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/filesystem/vfs.c.obj.d"
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/io.c" "CMakeFiles/kernel.elf.dir/hal/io.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/hal/io.c.obj.d"
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/hal/memory_manager.c" "CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj.d"
+  "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/memcpy.c" "CMakeFiles/kernel.elf.dir/lib/memcpy.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/lib/memcpy.c.obj.d"
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/lib/vector.c" "CMakeFiles/kernel.elf.dir/lib/vector.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/lib/vector.c.obj.d"
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/ram.c" "CMakeFiles/kernel.elf.dir/platforms/rp2350/ram.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/platforms/rp2350/ram.c.obj.d"
   "/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/platforms/rp2350/uart.c" "CMakeFiles/kernel.elf.dir/platforms/rp2350/uart.c.obj" "gcc" "CMakeFiles/kernel.elf.dir/platforms/rp2350/uart.c.obj.d"

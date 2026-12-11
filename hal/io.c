@@ -44,3 +44,14 @@ void putint32(int32_t number) {
         divisor /= 10;
     }
 }
+
+void putvec(vector str) {
+    if (str.element_size != sizeof(char)) {
+        return;
+    }
+    int32_t indx = 0;
+    while (indx < str.elements) {
+        putc(((char *)str.data)[indx]);
+        indx++;
+    }
+}
