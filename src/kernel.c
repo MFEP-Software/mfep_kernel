@@ -31,15 +31,13 @@ int32_t kernel_init() {
 
     // file system test
     vector name = vector_create(char);
-    char *t = "t";
-    vector_push(&name, t);
-    vector_push(&name, &"a");
+    vector_insert_string(&name, "File 10010", 10);
     int32_t *data = (int32_t*)kmalloc(sizeof(int32_t)*8);
-    vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8);
+    (vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8));
+        // Get the first vector stored in root_dir.names.
+    vector *stored_names = (vector *)vfs_get_root_directory()->names.data;
+    putvec(*stored_names);
     puts("\n");
-    putvec(vfs_get_root_directory()->names);
-    puts("\n");
-    putint32(vfs_get_root_directory()->names.elements);
     return kernel_loop();
 }
 

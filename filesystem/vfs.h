@@ -5,7 +5,7 @@
 
 // error codes
 #ifndef VFS_ADD_FILE_OKAY 
-#define VFS_ADD_FILE_OKAY 1
+#define VFS_ADD_FILE_OKAY 0
 #endif
 #ifndef VFS_ADD_FILE_NAME_INVALID
 #define VFS_ADD_FILE_NAME_INVALID 1

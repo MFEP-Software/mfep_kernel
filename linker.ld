@@ -58,6 +58,24 @@ SECTIONS
         _ebss = .;
     } > RAM :ram
 
+
+    /* memory manager RAM section*/
+    .memory_manager_internal (NOLOAD): {
+        . = ALIGN(8);
+
+        _memory_manager_start = .;
+        . += 513*4; /* allocate this many bytes */
+        _memory_manager_end = .;
+    } > RAM :ram
+    
+    .memory_manager_data (NOLOAD): {
+        . = ALIGN(8);
+
+        _memory_manager_data_start = .;
+        . = ORIGIN(RAM) + LENGTH(RAM);
+        _memory_manager_data_end = .;
+    } > RAM
+
     /* Discard unnecessary metadata */
     /DISCARD/ :
     {

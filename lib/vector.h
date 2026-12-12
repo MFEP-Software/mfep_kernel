@@ -24,3 +24,4 @@ void vector_push(vector *, void *);
 void vector_grow(vector *, int32_t);
 int32_t vector_size(vector *);
 int32_t vector_indecies(vector *);
+void vector_insert_string(vector *, char *, int32_t);
