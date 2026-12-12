@@ -5,6 +5,6 @@
 
 void io_init();
 void puts(const char *);
-void putvec(vector);
+void putvec(vector, char);
 void putc(char);
 void putint32(int32_t);

@@ -55,11 +55,11 @@ void vector_insert(vector *vec, int32_t index, void *element) { // inserts it "b
     vector_set(vec, index, element);
 }
 
-int32_t vector_size(vector *vec) {
-    return vec->elements;
+int32_t vector_size(vector vec) {
+    return vec.elements;
 }
 
-int32_t vector_indecies(vector *vec) {
+int32_t vector_indecies(vector vec) {
     return vector_size(vec)-1;
 }
 

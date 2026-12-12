@@ -45,13 +45,15 @@ void putint32(int32_t number) {
     }
 }
 
-void putvec(vector str) {
-    if (str.element_size != sizeof(char)) {
-        return;
-    }
+void putvec(vector str, char vec_type) {
     int32_t indx = 0;
     while (indx < str.elements) {
-        putc(((char *)str.data)[indx]);
+        if (vec_type == *"i") {
+            putint32(((int32_t *)str.data)[indx]);
+            puts("\n");
+        } else {
+            putc(((char *)str.data)[indx]);
+        }
         indx++;
     }
 }

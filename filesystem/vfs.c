@@ -29,20 +29,25 @@ void vfs_link_file_to_metadata(directory *dir, int32_t file_id, int32_t metadata
     vector_push(&dir->file_metadatas, &metadata_id);
 }
 
-int32_t vfs_add_file(directory *dir, vector name, void *data, int32_t size) {
+file vfs_add_file(directory *dir, vector name, void *data, int32_t size) {
+    file null = {0};
+    null.dir = NULL;
     // check if vector datatype-size is 1 byte(char)
     if (name.element_size != sizeof(char)) {
-        return VFS_ADD_FILE_NAME_INVALID;
+        return null;
     }
     
     int32_t metadata = generate_file_metadata(data, size);
     vector_push(&dir->names, &name);
     vfs_link_file_to_metadata(dir, dir->names.elements-1, metadata);
-    return VFS_ADD_FILE_OKAY;
+    file file = {0};
+    file.dir = dir;
+    file.file_id = vector_indecies(dir->names);
+    return file;
 }
 
 file_metadata *vfs_get_file_metadata(int32_t file_metadata_id) {
-    if (file_metadata_id < 0 || file_metadata_id > vector_indecies(&file_metadatas)) {
+    if (file_metadata_id < 0 || file_metadata_id > vector_indecies(file_metadatas)) {
         return NULL;
     }
 
@@ -51,4 +56,12 @@ file_metadata *vfs_get_file_metadata(int32_t file_metadata_id) {
 
 directory *vfs_get_root_directory() {
     return &root_dir;
+}
+
+file_metadata *vfs_get_metadata_from_file(file file) {
+    return vector_at(file_metadatas, *(int32_t*)vector_at(file.dir->file_metadatas, file.file_id));
+}
+
+void *vfs_get_file_data(file file) {
+    return vfs_get_metadata_from_file(file)->data;
 }

@@ -33,11 +33,14 @@ int32_t kernel_init() {
     vector name = vector_create(char);
     vector_insert_string(&name, "File 10010", 10);
     int32_t *data = (int32_t*)kmalloc(sizeof(int32_t)*8);
-    (vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8));
-        // Get the first vector stored in root_dir.names.
+    *data = 100;
+    file f = vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8);
+
     vector *stored_names = (vector *)vfs_get_root_directory()->names.data;
-    putvec(*stored_names);
+    putvec(*stored_names, *"c");
     puts("\n");
+    putint32(*(int32_t *)vfs_get_file_data(f));
+    
     return kernel_loop();
 }
 
