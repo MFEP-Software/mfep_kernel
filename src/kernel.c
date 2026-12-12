@@ -41,7 +41,7 @@ int32_t kernel_init() {
     puts("\n");
     putint32(*(int32_t *)vfs_get_file_data(f));
     
-    return kernel_loop();
+    return kernel_loop(); // test
 }
 
 int32_t kernel_loop() {
