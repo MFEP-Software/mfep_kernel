@@ -1,0 +1,21 @@
+# CMake output
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+
+# Firmware and compiler output
+/*.elf
+/*.bin
+/*.uf2
+/*.map
+/*.o
+/*.obj
+*.d
+
+# OS files
+.DS_Store
+Thumbs.db

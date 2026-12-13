@@ -1,3 +1,0 @@
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles/kernel.elf.dir
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles/edit_cache.dir
-/home/marlo3110/coding/mfep_software_suite/rp2350b_kernel/build/CMakeFiles/rebuild_cache.dir
