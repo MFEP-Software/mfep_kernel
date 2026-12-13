@@ -4,12 +4,9 @@
 #include "io.h"
 #include "vfs.h"
 
-#pragma once
-
 int32_t kernel_init() {
 
     memory_manager_init();
-    io_init();
     puts("Memory manager initialized. \n");
     
 
@@ -51,6 +48,7 @@ int32_t kernel_loop() {
         
     }
     kernel_terminate();
+    return 0;
 }
 
 void kernel_terminate() {

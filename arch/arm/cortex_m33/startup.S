@@ -36,6 +36,12 @@ Default_Handler:
 
 .section .text.Reset_Handler, "ax", %progbits
 Reset_Handler:
+    /* This image's vector table starts at flash base, not at the RP2040 boot2 offset. */
+    ldr r0, =0xE000ED08       /* SCB->VTOR */
+    ldr r1, =Vector_Table
+    str r1, [r0]
+    dsb
+    isb
     bl kernel_main
 
 halt:

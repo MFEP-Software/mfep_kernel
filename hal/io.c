@@ -27,8 +27,6 @@ uint8_t count_digits_int32(int32_t number) {
 void putint32(int32_t number) {
     uint8_t digits = count_digits_int32(number);
     
-    char *c[digits];
-
     if (number < 0) {
         putc(*"-");
     }
