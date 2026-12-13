@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/kernel.elf.dir/hal/io.c.obj.d"
   "CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj"
   "CMakeFiles/kernel.elf.dir/hal/memory_manager.c.obj.d"
+  "CMakeFiles/kernel.elf.dir/lib/elf.c.obj"
+  "CMakeFiles/kernel.elf.dir/lib/elf.c.obj.d"
   "CMakeFiles/kernel.elf.dir/lib/memcpy.c.obj"
   "CMakeFiles/kernel.elf.dir/lib/memcpy.c.obj.d"
   "CMakeFiles/kernel.elf.dir/lib/vector.c.obj"

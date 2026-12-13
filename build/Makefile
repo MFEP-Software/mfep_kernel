@@ -241,6 +241,30 @@ hal/memory_manager.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/hal/memory_manager.c.s
 .PHONY : hal/memory_manager.c.s
 
+lib/elf.obj: lib/elf.c.obj
+.PHONY : lib/elf.obj
+
+# target to build an object file
+lib/elf.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/elf.c.obj
+.PHONY : lib/elf.c.obj
+
+lib/elf.i: lib/elf.c.i
+.PHONY : lib/elf.i
+
+# target to preprocess a source file
+lib/elf.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/elf.c.i
+.PHONY : lib/elf.c.i
+
+lib/elf.s: lib/elf.c.s
+.PHONY : lib/elf.s
+
+# target to generate assembly for a file
+lib/elf.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kernel.elf.dir/build.make CMakeFiles/kernel.elf.dir/lib/elf.c.s
+.PHONY : lib/elf.c.s
+
 lib/memcpy.obj: lib/memcpy.c.obj
 .PHONY : lib/memcpy.obj
 
@@ -455,6 +479,9 @@ help:
 	@echo "... hal/memory_manager.obj"
 	@echo "... hal/memory_manager.i"
 	@echo "... hal/memory_manager.s"
+	@echo "... lib/elf.obj"
+	@echo "... lib/elf.i"
+	@echo "... lib/elf.s"
 	@echo "... lib/memcpy.obj"
 	@echo "... lib/memcpy.i"
 	@echo "... lib/memcpy.s"
