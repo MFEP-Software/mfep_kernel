@@ -74,7 +74,7 @@ SECTIONS
         _memory_manager_data_start = .;
         . = ORIGIN(RAM) + LENGTH(RAM);
         _memory_manager_data_end = .;
-    } > RAM
+    } > RAM :ram
 
     /* Discard unnecessary metadata */
     /DISCARD/ :

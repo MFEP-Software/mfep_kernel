@@ -8,60 +8,117 @@ void vfs_init() {
     puts("Initializing VFS \n");
     vector names = vector_create(vector);
     vector root_dir_file_metadatas = vector_create(int32_t);
-    root_dir.names = names;
-    root_dir.file_metadatas = root_dir_file_metadatas;
+    root_dir.data_size = 2 * sizeof(vector);
+    root_dir.file = false;
+    root_dir.data = kmalloc(2 * sizeof(vector));
+    *(vector*)root_dir.data = names;
+    ((vector*)root_dir.data)[1] = root_dir_file_metadatas;
 
-    file_metadatas = vector_create(file_metadata);
+    file_metadatas = vector_create(inode);
     puts("Initialization VFS stopped \n");
-
 }
 
-int32_t generate_file_metadata(char *data, int32_t size) {
-    file_metadata file = {0};
-    file.data = data;
-    file.data_size = size;
-    vector_push(&file_metadatas, &file);
-    return file_metadatas.elements-1;
+static vector dir_get_names(inode *dir) {
+    return *(vector*)dir->data;
 }
 
-void vfs_link_file_to_metadata(directory *dir, int32_t file_id, int32_t metadata_id) {
-    (void)file_id;
-    vector_push(&dir->file_metadatas, &metadata_id);
+static vector dir_get_metadata(inode *dir) {
+    return ((vector*)dir->data)[1];
+}
+void vfs_link_file_to_inode(file f, uint32_t metadata_id) {
+    vector *dir_metadata = (vector*)f.dir->data+1;
+    vector_set(dir_metadata, f.id, &metadata_id);
+    putvec(*(vector*)vector_at(dir_get_names(f.dir), f.id), *"c");
 }
 
-file vfs_add_file(directory *dir, vector name, void *data, int32_t size) {
-    file null = {0};
-    null.dir = NULL;
-    // check if vector datatype-size is 1 byte(char)
-    if (name.element_size != sizeof(char)) {
-        return null;
-    }
-    
-    int32_t metadata = generate_file_metadata(data, size);
-    vector_push(&dir->names, &name);
-    vfs_link_file_to_metadata(dir, dir->names.elements-1, metadata);
-    file file = {0};
-    file.dir = dir;
-    file.file_id = vector_indecies(dir->names);
-    return file;
+inode *vfs_get_inode(uint32_t id) {
+    return (inode*)vector_at(file_metadatas, id);
 }
 
-file_metadata *vfs_get_file_metadata(int32_t file_metadata_id) {
-    if (file_metadata_id < 0 || file_metadata_id > vector_indecies(file_metadatas)) {
-        return NULL;
-    }
-
-    return &((file_metadata*)file_metadatas.data)[file_metadata_id];
+inode *vfs_get_inode_from_file(file f) {
+    vector metadata = dir_get_metadata(f.dir);
+    return (inode*)vector_at(file_metadatas, *(uint32_t*)vector_at(metadata, f.id));
 }
 
-directory *vfs_get_root_directory() {
+inode *vfs_get_root_dir() {
     return &root_dir;
 }
 
-file_metadata *vfs_get_metadata_from_file(file file) {
-    return vector_at(file_metadatas, *(int32_t*)vector_at(file.dir->file_metadatas, file.file_id));
+file vfs_add_file(inode *dir, vector name) {
+    vector *names = (vector*)dir->data;
+    vector *metadata = (vector*)dir->data+1;
+    vector_push(names, &name);
+    vector_grow(metadata, 1);
+    file f = {0};
+    f.dir = dir;
+    f.id = names->elements - 1;
+    return f;
 }
 
-void *vfs_get_file_data(file file) {
-    return vfs_get_metadata_from_file(file)->data;
+
+uint32_t vfs_add_inode(bool is_file, void *data, uint32_t data_size) {
+    inode *node = (inode*)kmalloc(sizeof(inode));
+    node->file = is_file;
+    node->data = data;
+    node->data_size = data_size;
+    vector_push(&file_metadatas, node);
+    return file_metadatas.elements-1;
+}
+
+void vfs_add_dir(inode *dir, vector name) {
+    void *data = kmalloc(2 * sizeof(vector));
+    ((vector*)data)[0] = vector_create(vector);
+    ((vector*)data)[1] = vector_create(uint32_t);
+    uint32_t id = vfs_add_inode(false, data, 2 * sizeof(vector));
+    file f = vfs_add_file(dir, name);
+    vfs_link_file_to_inode(f, id);
+}
+
+static file vfs_get_file_at(inode *dir, uint32_t id) {
+    vector names = dir_get_names(dir);
+    vector metadata = dir_get_metadata(dir);
+    file f = {0};
+    f.dir = dir;
+    f.id = id;
+    return f;
+}
+
+uint32_t vfs_get_dir_entries(inode *dir) {
+    return vector_size(dir_get_names(dir));
+}
+
+vector vfs_list_dir(inode *dir) {
+    vector vec = vector_create(file);
+    if (vfs_get_dir_entries(dir) == 0) {
+        return vector_create(file);
+    }
+    for(int32_t i = 0; i < (int32_t)vfs_get_dir_entries(dir); i++) {
+        file f = {0};
+        f.id = i;
+        f.dir = dir;
+        vector_push(&vec, &f);
+    }
+    return vec;
+}
+
+vector vfs_get_name_from_file(file f) {
+    vector names = dir_get_names(f.dir);
+    return *(vector*)vector_at(names, f.id);
+}
+
+void vfs_print_dir(inode *dir) {
+    vector contents = vfs_list_dir(dir);
+    vector names = dir_get_names(dir);
+    vector metadatas = dir_get_metadata(dir);
+    for (int32_t i = 0; i < vector_size(contents); i++) {
+        file f = *(file*)vector_at(contents, i);
+        inode *node = vfs_get_inode_from_file(f);
+        if (node->file == true) {
+            puts("File: ");
+        } else {
+            puts("Directory: ");
+        }
+        putvec(vfs_get_name_from_file(f), *"c");
+        puts("\n");
+    }
 }

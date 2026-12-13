@@ -1,8 +1,8 @@
 #include "kernel.h"
 #include <stdbool.h>
 #include "memory_manager.h"
-#include "io.h"
 #include "vfs.h"
+#include "io.h"
 
 #pragma once
 
@@ -27,19 +27,21 @@ int32_t kernel_init() {
     );
 
     puts("Syscall executed.\n");
+    
     vfs_init();
+    vector name1 = vector_create(char);
+    vector_insert_string(&name1, "program1.ELF", 12);
+    vector name2 = vector_create(char);
+    vector_insert_string(&name2, "directory 100 :)", 16);
 
-    // file system test
-    vector name = vector_create(char);
-    vector_insert_string(&name, "File 10010", 10);
-    int32_t *data = (int32_t*)kmalloc(sizeof(int32_t)*8);
-    *data = 100;
-    file f = vfs_add_file(vfs_get_root_directory(), name, data, sizeof(int32_t)*8);
+    uint32_t id = vfs_add_inode(1, kmalloc(1024), 1024);
 
-    vector *stored_names = (vector *)vfs_get_root_directory()->names.data;
-    putvec(*stored_names, *"c");
-    puts("\n");
-    putint32(*(int32_t *)vfs_get_file_data(f));
+    file f1 = vfs_add_file(vfs_get_root_dir(), name1);
+    vfs_add_dir(vfs_get_root_dir(), name2);
+
+    vfs_link_file_to_inode(f1, id);
+
+    vfs_print_dir(vfs_get_root_dir());
     
     return kernel_loop(); // test
 }
